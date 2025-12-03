@@ -35,6 +35,11 @@ void Generator<hw>::gemmMicrokernel(GEMMProblem problem, GEMMStrategy strategy, 
     for (int q = 0; q < 2; q++)
         state.ra.safeRelease(state.emulate.temp[q]);
 
+    if (problem.aqGroupK == 0) problem.aqGroupK = strategy.slmA ? strategy.unrollKSLM : strategy.ka_load;
+    if (problem.bqGroupK == 0) problem.bqGroupK = strategy.slmB ? strategy.unrollKSLM : strategy.kb_load;
+    if (problem.aqGroupM == 0) problem.aqGroupM = 1;
+    if (problem.bqGroupN == 0) problem.bqGroupN = 1;
+
     outputCRange = GRFMultirange();
     outputCLayout.clear();
 
